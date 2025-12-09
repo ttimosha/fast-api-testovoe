@@ -1,0 +1,19 @@
+services:
+  web:
+    container_name: redistest-web
+    build: .
+    command: bash -c "python app.py"
+    ports:
+      - 127.0.0.1:${EXTERNAL_PORT}:8080
+
+  redis:
+    container_name: redistest-redis
+    image: redis:alpine
+    ports:
+      - 127.0.0.1:${EXTERNAL_REDIS_PORT}:6379
+    volumes:
+      - redis_data:/data
+
+
+volumes:
+  redis_data:
